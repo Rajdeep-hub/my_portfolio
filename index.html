@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rajdeep Sorout | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+
+
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+color:white;
+overflow-x:hidden;
+background:linear-gradient(-45deg,#020617,#0f172a,#020617,#1e293b);
+background-size:400% 400%;
+animation:bgMove 12s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+html{scroll-behavior:smooth;}
+
+section{padding:100px 10%;}
+
+
+
+nav{
+display:flex;
+justify-content:space-between;
+padding:20px 10%;
+position:sticky;
+top:0;
+backdrop-filter:blur(10px);
+background:rgba(0,0,0,0.3);
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
+
+
+
+.glass{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+padding:30px;
+border-radius:15px;
+box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+
+
+.hero{
+text-align:center;
+padding-top:120px;
+}
+
+
+
+.skills{
+display:flex;
+flex-wrap:wrap;
+gap:15px;
+}
+
+.skill-box{
+padding:15px 25px;
+border-radius:10px;
+background:rgba(255,255,255,0.08);
+transition:0.3s;
+}
+
+.skill-box:hover{
+transform:translateY(-8px);
+box-shadow:0 0 15px #38bdf8;
+}
+
+
+
+.modal{
+position:fixed;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+display:flex;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.modal-box{
+background:#020617;
+padding:40px;
+border-radius:12px;
+text-align:center;
+}
+
+.modal input{
+padding:10px;
+margin-top:10px;
+border-radius:6px;
+border:none;
+}
+
+.modal button{
+margin-top:15px;
+padding:10px 20px;
+background:#38bdf8;
+border:none;
+color:white;
+cursor:pointer;
+}
+
+/* ===== SCROLL ANIMATION ===== */
+
+.hidden{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.show{
+opacity:1;
+transform:translateY(0);
+}
+
+footer{
+text-align:center;
+padding:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+
+<nav>
+
+<div><strong>Rajdeep Sorout</strong></div>
+
+<div>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</div>
+
+</nav>
+
+
+
+<div id="modal" class="modal">
+
+<div class="modal-box">
+
+<h2>Welcome 👋</h2>
+
+<input id="nameInput" placeholder="Enter your name">
+
+<br>
+
+<button onclick="saveName()">Enter</button>
+
+</div>
+
+</div>
+
+
+<section class="hero">
+
+<h1>Hello, I'm Rajdeep Sorout</h1>
+
+<p id="greeting"></p>
+
+<p id="typing"></p>
+
+</section>
+
+
+
+<section id="about" class="hidden">
+
+<div class="glass">
+
+<h2>About Me</h2>
+
+<p>
+
+Student at USICT pursuing B.Tech CSE (Data Science).  
+Expected graduation: 2028.  
+Passionate about programming, problem solving and building modern applications.
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<section id="skills" class="hidden">
+
+<div class="glass">
+
+<h2>Skills</h2>
+
+<div class="skills">
+
+<div class="skill-box">Python</div>
+<div class="skill-box">C/C++</div>
+<div class="skill-box">SQL</div>
+<div class="skill-box">Front End Development</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<section id="contact" class="hidden">
+
+<div class="glass">
+
+<h2>Contact</h2>
+
+<p>Phone: 9813313014</p>
+<p>Email: soroutrajdeep@gmail.com</p>
+
+</div>
+
+</section>
+
+<footer>
+
+© 2026 Rajdeep Sorout
+
+</footer>
+
+<script>
+
+
+
+function saveName(){
+
+let name=document.getElementById("nameInput").value;
+
+if(name){
+
+localStorage.setItem("visitorName",name);
+
+document.getElementById("modal").style.display="none";
+
+showWelcome(name);
+
+}
+
+}
+
+function showWelcome(name){
+
+let p=document.createElement("p");
+
+p.innerText="Welcome, "+name+" 👋";
+
+document.querySelector(".hero").appendChild(p);
+
+}
+
+let stored=localStorage.getItem("visitorName");
+
+if(stored){
+
+document.getElementById("modal").style.display="none";
+
+showWelcome(stored);
+
+}
+
+
+
+const roles=["B.Tech CSE (Data Science)","Front-End Enthusiast"];
+
+let i=0,j=0;
+
+function type(){
+
+const el=document.getElementById("typing");
+
+if(j<roles[i].length){
+
+el.innerHTML+=roles[i].charAt(j);
+
+j++;
+
+setTimeout(type,100);
+
+}else{
+
+setTimeout(()=>{
+
+el.innerHTML="";
+j=0;
+i=(i+1)%roles.length;
+type();
+
+},1500);
+
+}
+
+}
+
+type();
+
+
+
+const hour=new Date().getHours();
+
+document.getElementById("greeting").innerText=
+hour<12?"Good Morning ☀️":hour<18?"Good Afternoon 🌤️":"Good Evening 🌙";
+
+
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(e=>{
+
+if(e.isIntersecting){
+
+e.target.classList.add("show");
+
+}
+
+});
+
+});
+
+document.querySelectorAll(".hidden").forEach(el=>observer.observe(el));
+
+</script>
+
+</body>
+
+</html>
