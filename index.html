@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Rajdeep Sorout - Portfolio</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+/* -------- General Styling -------- */
+
+body{
+    margin:0;
+    font-family:'Poppins', sans-serif;
+    background:#0f172a;
+    color:white;
+}
+
+section{
+    padding:60px 10%;
+}
+
+h1,h2{
+    color:#38bdf8;
+}
+
+p{
+    line-height:1.6;
+}
+
+/* -------- Navbar -------- */
+
+nav{
+    background:#020617;
+    padding:15px 10%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    position:sticky;
+    top:0;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin-left:20px;
+}
+
+nav a:hover{
+    color:#38bdf8;
+}
+
+/* -------- Hero Section -------- */
+
+.hero{
+    text-align:center;
+    padding:100px 10%;
+}
+
+.hero h1{
+    font-size:40px;
+}
+
+.hero span{
+    color:#38bdf8;
+}
+
+/* -------- Skills -------- */
+
+.skills{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+}
+
+.skill-box{
+    background:#1e293b;
+    padding:15px 25px;
+    border-radius:10px;
+}
+
+/* -------- Cards -------- */
+
+.card{
+    background:#1e293b;
+    padding:25px;
+    border-radius:12px;
+    margin-top:20px;
+}
+
+/* -------- Contact -------- */
+
+.contact p{
+    margin:8px 0;
+}
+
+/* -------- Footer -------- */
+
+footer{
+    text-align:center;
+    padding:20px;
+    background:#020617;
+    margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+<div><strong>Rajdeep Sorout</strong></div>
+
+<div>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+
+<!-- Hero Section -->
+<section class="hero">
+
+<h1>Hello, I'm <span>Rajdeep Sorout</span></h1>
+
+<p>
+B.Tech CSE (Data Science) Student at USICT  
+<br>
+Expected Graduation: 2028
+</p>
+
+</section>
+
+
+<!-- About Section -->
+<section id="about">
+
+<h2>About Me</h2>
+
+<div class="card">
+
+<p>
+I am currently pursuing B.Tech in Computer Science Engineering with specialization in Data Science at USICT. 
+I am passionate about technology, problem solving, and building practical solutions using programming and software development.
+My interests include Python development, database systems, and front-end development. 
+I enjoy learning new technologies and continuously improving my technical skills.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- Skills Section -->
+<section id="skills">
+
+<h2>Skills</h2>
+
+<div class="skills">
+
+<div class="skill-box">Python</div>
+<div class="skill-box">C / C++</div>
+<div class="skill-box">SQL</div>
+<div class="skill-box">Front End Development</div>
+
+</div>
+
+</section>
+
+
+<!-- Contact Section -->
+<section id="contact" class="contact">
+
+<h2>Contact</h2>
+
+<div class="card">
+
+<p><strong>Phone:</strong> 9813313014</p>
+<p><strong>Email:</strong> soroutrajdeep@gmail.com</p>
+
+</div>
+
+</section>
+
+
+<footer>
+© 2026 Rajdeep Sorout | Portfolio Website
+</footer>
+<script>
+
+// Check if visitor name already stored
+let visitorName = localStorage.getItem("visitorName");
+
+if(!visitorName){
+
+    visitorName = prompt("Welcome! Please enter your name:");
+
+    if(visitorName){
+        localStorage.setItem("visitorName", visitorName);
+    }
+
+}
+
+// Show welcome message on page
+if(visitorName){
+    const welcomeText = document.createElement("p");
+    welcomeText.innerText = "Welcome, " + visitorName + " 👋";
+    welcomeText.style.textAlign = "center";
+    welcomeText.style.fontSize = "18px";
+    document.querySelector(".hero").appendChild(welcomeText);
+}
+
+</script>
+
+</body>
+</html>
+
